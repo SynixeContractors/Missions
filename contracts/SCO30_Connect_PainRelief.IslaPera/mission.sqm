@@ -12,15 +12,15 @@ class EditorData
 	};
 	class ItemIDProvider
 	{
-		nextID=547;
+		nextID=552;
 	};
 	class LayerIndexProvider
 	{
-		nextID=41;
+		nextID=42;
 	};
 	class Camera
 	{
-		pos[]={5709.1509,14.549034,2974.7305};
+		pos[]={5690.3428,119.97305,2848.1372};
 		dir[]={-0.047649749,-0.54416621,0.83762473};
 		up[]={-0.030905936,0.83897746,0.54328924};
 		aside[]={0.99838752,-5.0058588e-09,0.056795057};
@@ -184,13 +184,14 @@ addons[]=
 	"Facewear_F_JCA_IE",
 	"A3_Aegis_Weapons_F_Aegis_Rifles_AKS",
 	"A3_Aegis_Weapons_F_Aegis_Shotguns_Mp153",
-	"A3_Aegis_Sounds_F_Aegis"
+	"A3_Aegis_Sounds_F_Aegis",
+	"grad_civs_common"
 };
 class AddonsMetaData
 {
 	class List
 	{
-		items=85;
+		items=86;
 		class Item0
 		{
 			className="Desert";
@@ -748,6 +749,12 @@ class AddonsMetaData
 			name="Arma 3 Aegis - Sound Effects";
 			author="Avery Kaiserin";
 			url="https://steamcommunity.com/sharedfiles/filedetails/?id=949252631";
+		};
+		class Item85
+		{
+			className="grad_civs_common";
+			name="common";
+			author="AUTHOR";
 		};
 	};
 };
@@ -1404,7 +1411,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=10;
+		items=15;
 		class Item0
 		{
 			dataType="Comment";
@@ -3938,6 +3945,7 @@ class Mission
 		{
 			dataType="Layer";
 			name="Santa Isabel";
+			state=1;
 			class Entities
 			{
 				items=3;
@@ -10022,6 +10030,7 @@ class Mission
 		{
 			dataType="Layer";
 			name="supermarket";
+			state=1;
 			class Entities
 			{
 				items=11;
@@ -12670,6 +12679,7 @@ class Mission
 		{
 			dataType="Layer";
 			name="airfield";
+			state=1;
 			class Entities
 			{
 				items=4;
@@ -16725,6 +16735,7 @@ class Mission
 		{
 			dataType="Layer";
 			name="bocachica";
+			state=1;
 			class Entities
 			{
 				items=13;
@@ -17685,16 +17696,87 @@ class Mission
 			id=510;
 			atlOffset=-0.10836029;
 		};
+		class Item10
+		{
+			dataType="Logic";
+			class PositionInfo
+			{
+				position[]={3106.2097,2.5307324,3350.946};
+				angles[]={0.0039967569,0,0.012000273};
+			};
+			id=547;
+			type="grad_civs_common_ExclusionZone";
+		};
+		class Item11
+		{
+			dataType="Layer";
+			name="grad";
+			id=548;
+			atlOffset=7.5799999;
+		};
+		class Item12
+		{
+			dataType="Trigger";
+			position[]={2116.8479,1.2197974,3823.9719};
+			class Attributes
+			{
+				text="grad";
+				sizeA=512.29797;
+				sizeB=88.869003;
+				isRectangle=1;
+				isServerOnly=1;
+				triggerInterval=2;
+			};
+			id=549;
+			type="EmptyDetectorAreaR250";
+			atlOffset=0.091999888;
+		};
+		class Item13
+		{
+			dataType="Trigger";
+			position[]={1713.187,1.9452012,2941.8115};
+			angle=0.8204205;
+			class Attributes
+			{
+				text="grad";
+				sizeA=94.014297;
+				sizeB=44.869839;
+				isRectangle=1;
+				isServerOnly=1;
+				triggerInterval=2;
+			};
+			id=550;
+			type="EmptyDetectorAreaR250";
+			atlOffset=1.1770942;
+		};
+		class Item14
+		{
+			dataType="Trigger";
+			position[]={2453.676,2.1309516,4093.7566};
+			angle=0.018938273;
+			class Attributes
+			{
+				text="grad";
+				sizeA=32.308193;
+				sizeB=24.617735;
+				isRectangle=1;
+				isServerOnly=1;
+				triggerInterval=2;
+			};
+			id=551;
+			type="EmptyDetectorAreaR250";
+			atlOffset=1.1771622;
+		};
 	};
 	class Connections
 	{
 		class LinkIDProvider
 		{
-			nextID=64;
+			nextID=67;
 		};
 		class Links
 		{
-			items=64;
+			items=67;
 			class Item0
 			{
 				linkID=0;
@@ -18330,6 +18412,36 @@ class Mission
 				linkID=63;
 				item0=534;
 				item1=536;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item64
+			{
+				linkID=64;
+				item0=549;
+				item1=547;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item65
+			{
+				linkID=65;
+				item0=550;
+				item1=547;
+				class CustomData
+				{
+					type="Sync";
+				};
+			};
+			class Item66
+			{
+				linkID=66;
+				item0=551;
+				item1=547;
 				class CustomData
 				{
 					type="Sync";
