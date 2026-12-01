@@ -13,6 +13,7 @@
         crate_2 addMagazineCargoGlobal ["ACE_200Rnd_556x45_Box_tracer_green", 10];
         crate_2 addMagazineCargoGlobal ["synixe_armoury_130Rnd_338NM_EPR", 10];
         crate_2 addMagazineCargoGlobal ["JCA_10Rnd_127x99_M107_M8_API_Mag", 10];
+        crate_2 addItemCargoGlobal ["B_UavTerminal", 2];
 
         special_1 addWeaponWithAttachmentsCargoGlobal [
                 [
@@ -74,20 +75,20 @@
 
     // Infirmary
 
-        medical_1 addItemCargo ["ACE_salineIV", 8];
-        medical_1 addItemCargo ["ACE_salineIV_250", 8];
-        medical_1 addItemCargo ["ACE_salineIV_500", 8];
+        medical_1 addItemCargoGlobal ["ACE_salineIV", 8];
+        medical_1 addItemCargoGlobal ["ACE_salineIV_250", 8];
+        medical_1 addItemCargoGlobal ["ACE_salineIV_500", 8];
 
-        medical_2 addItemCargo ["ACE_packingBandage", 100];
-        medical_2 addItemCargo ["ACE_quikclot", 100];
-        medical_2 addItemCargo ["ACE_elasticBandage", 100];
-        medical_2 addItemCargo ["ACE_surgicalKit", 1];
-        medical_2 addItemCargo ["ACE_suture", 100];
-        medical_2 addItemCargo ["ACE_splint", 10];
-        medical_2 addItemCargo ["ACE_tourniquet", 10];
-        medical_2 addItemCargo ["ACE_bodyBag", 8];
+        medical_2 addItemCargoGlobal ["ACE_packingBandage", 100];
+        medical_2 addItemCargoGlobal ["ACE_quikclot", 100];
+        medical_2 addItemCargoGlobal ["ACE_elasticBandage", 100];
+        medical_2 addItemCargoGlobal ["ACE_surgicalKit", 1];
+        medical_2 addItemCargoGlobal ["ACE_suture", 100];
+        medical_2 addItemCargoGlobal ["ACE_splint", 10];
+        medical_2 addItemCargoGlobal ["ACE_tourniquet", 10];
+        medical_2 addItemCargoGlobal ["ACE_bodyBag", 8];
 
-        medical_3 addItemCargo ["ACE_morphine", 10];
-        medical_3 addItemCargo ["ACE_epinephrine", 10];
-        medical_3 addItemCargo ["ACE_adenosine", 10];
-        medical_3 addItemCargo ["ACE_painkillers", 4];
+        medical_3 addItemCargoGlobal ["ACE_morphine", 10];
+        medical_3 addItemCargoGlobal ["ACE_epinephrine", 10];
+        medical_3 addItemCargoGlobal ["ACE_adenosine", 10];
+        medical_3 addItemCargoGlobal ["ACE_painkillers", 4];
