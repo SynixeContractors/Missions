@@ -2,7 +2,7 @@ name: Sync
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 concurrency:
   group: "sync"
@@ -13,17 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Missions
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           path: source
       - name: Checkout Sync
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           path: sync
           ref: sync
       - name: Clean Sync
         run: rm -rf sync/*
-      - uses: robinraju/release-downloader@v1.7
+      - uses: robinraju/release-downloader@v1
         with:
           repository: "SynixeContractors/packer"
           latest: true
