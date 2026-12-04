@@ -24,4 +24,4 @@ if (!_hasAPR) then {
     };
 };
 
-[_unit, -0.4] call ace_medical_status_fnc_adjustOxygenSaturation;
+_unit setVariable ["ace_medical_spo2", ((_unit getVariable ["ace_medical_spo2", 97]) - 4) max 0, true];
