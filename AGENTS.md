@@ -4,7 +4,7 @@ Arma 3 co-op missions for the Synixe Contractors PMC community. Most missions ar
 
 ## Layout
 
-- Folders are `<TYPE>30_<Author>_<Name>.<world>`: `CO30` contracts, `SCO30` sub-contracts, `TRA30` training, `SPC30` specials. Contracts live in `contracts/`.
+- Folders are `<TYPE>30_<Author>_<Name>.<world>`: `CO30` contracts, `SCO30` sub-contracts (smaller jobs, for example for 4 to 6 players, still with the standard 30-slot base), `TRA30` training, `SPC30` specials. Contracts live in `contracts/`.
 - Every mission needs `mission.sqm`, `do_not_edit/` and `edit_me/`. Copy `do_not_edit/` from a recent mission (template version 3, with `skipLobby = 1`) and never change it.
 - `edit_me/description.ext` holds the title, summary, author, `synixe_type` and `synixe_start_time`.
 - `edit_me/briefing/` holds `situation.html`, `mission.html` and `objectives.html`. Write objectives as jot notes, not full sentences. In the briefing, write names out instead of acronyms or pronouns.
@@ -29,7 +29,7 @@ The [mission reviewer](https://github.com/SynixeContractors/missionreviewer) run
 - **NPCs don't follow players on their own.** For now, VIPs and sources are tied up with ACE captives (`["ace_captives_setHandcuffed", [_unit, true], _unit] call CBA_fnc_targetEvent`), and players escort them. A follow system may come to the modpack later.
 - **NPC speech** means real voice lines: the group makes them with ElevenLabs and plays them with `synixe_missions_fnc_speak` (see `examples/FunctionSpeak.Stratis`). Don't fake speech with subtitles, hints or chat. If there are no voice lines yet, leave the speech out and put what players need in the briefing.
 - **Ask before using a new mechanic**, meaning anything beyond spawned AI, the briefing, start markers, tied-up NPCs and the modpack helpers. So far:
-  - Approved: timed enemy events counted from departure that players can see or hear in the world (for example rocket salvos at an empty field), scripted IEDs/mines on roads (`createMine`, then `east revealMine`), and intel laptops through `synixe_missions_fnc_computerUpload` that show information on their screen texture.
+  - Approved: timed enemy events counted from departure that players can see or hear in the world (for example rocket salvos at an empty field), scripted IEDs/mines on roads (`createMine`, then `east revealMine`), and intel laptops through `synixe_missions_fnc_computerUpload` that show information on their screen texture. For clandestine missions: an alarm siren (`playSound3D` from the compound) when guards go into combat, after which guards hunt and reinforcements drive in; yard floodlights on a generator that players can switch off (`synixe_missions_fnc_action`) or destroy; and guards kept relaxed (`SAFE`, slow, low `spotDistance`/`spotTime`) until the alarm. An unarmed NPC who is to be captured may surrender (`ace_captives_setSurrendered`) when a player gets within a few metres, so players can tie them up.
   - Declined: enemy artillery called onto players (LAMBS `taskArtilleryRegister`).
 - **Keep armed vehicles rare.** Large enemy numbers are good, but they should be mostly infantry. Use one or two technicals for a whole mission, not one per roadblock or patrol, and bring reinforcements in unarmed trucks.
 - Enemy artillery that has to keep firing gets infinite ammo: a `Fired` handler with `setVehicleAmmo 1`, added on every machine (`remoteExec ["addEventHandler", 0, _veh]`) and guarded with `local`. Send `doArtilleryFire` and `setVehicleAmmo` to the vehicle's owner with `remoteExecCall`.
