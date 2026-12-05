@@ -31,6 +31,7 @@ The [mission reviewer](https://github.com/SynixeContractors/missionreviewer) run
 - **Ask before using a new mechanic**, meaning anything beyond spawned AI, the briefing, start markers, tied-up NPCs and the modpack helpers. So far:
   - Approved: timed enemy events counted from departure that players can see or hear in the world (for example rocket salvos at an empty field), scripted IEDs/mines on roads (`createMine`, then `east revealMine`), and intel laptops through `synixe_missions_fnc_computerUpload` that show information on their screen texture.
   - Declined: enemy artillery called onto players (LAMBS `taskArtilleryRegister`).
+- **Keep armed vehicles rare.** Large enemy numbers are good, but they should be mostly infantry. Use one or two technicals for a whole mission, not one per roadblock or patrol, and bring reinforcements in unarmed trucks.
 - Enemy artillery that has to keep firing gets infinite ammo: a `Fired` handler with `setVehicleAmmo 1`, added on every machine (`remoteExec ["addEventHandler", 0, _veh]`) and guarded with `local`. Send `doArtilleryFire` and `setVehicleAmmo` to the vehicle's owner with `remoteExecCall`.
 - Helper functions from the modpack are shown in `examples/`: `synixe_missions_fnc_action`, `synixe_missions_fnc_speak` and `synixe_missions_fnc_computerUpload`.
 
@@ -70,6 +71,7 @@ Most missions on a map start from the same staging area: 30 `synixe_factions_syn
 
 - Faction classes follow `synixe_factions_<nation>_<branch>_<role>` and come from the faction mod, not from this repo. Check classnames against the source: `addons/<faction>/<branch>/CfgVehicles.hpp` in [Factions](https://github.com/SynixeContractors/Factions/tree/main/addons) lists the unit roles (`class CLASS(<Role>)`) and the vehicles (`@Vehicles({... "vehicles": [...]})`). Use for example `gh api repos/SynixeContractors/Factions/contents/addons/syndikat/militia/CfgVehicles.hpp -H 'Accept: application/vnd.github.raw'`. Classes already used in another mission's `mission.sqm` are also safe.
 - Pick factions that fit the region. The Sons of the Coming Dawn (`comingdawn`) are Livonian. On Tanoa, Syndikat (`syndikat`: `militia` bandits, `army_combat` paramilitary) is a good fit for hostile forces, and the Horizon Islands Volunteer Guard (`nghi`) is the local government force.
+- On Kujari, the Swift Response Battalion (`srb_militia`) is an established hostile faction. It has no vehicles of its own: use the generic `synixe_factions_<Vehicle>` classes from `addons/base_vehicles`. Those come with civilian crew, so spawn faction units and `moveInDriver`/`moveInGunner` them instead of `createVehicleCrew`.
 - See [migration.md](migration.md) for vehicle classes that were renamed.
 
 ## Checking scripts
