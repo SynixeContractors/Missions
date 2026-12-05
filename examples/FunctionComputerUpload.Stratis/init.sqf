@@ -1,13 +1,15 @@
+// onStart and onComplete only run on the server, with the laptop as _this select 0.
+// Do not use player, hint or systemChat in them.
 [
     laptop,
     1,  // texture source, (in the attributes of the object, Texture #X)
     50, // size in GB
     8,  // time to upload in seconds
     {
-        systemChat "Server: Upload Started";
+        diag_log "Upload started";
     },
     {
-        systemChat "Server: Upload Finished";
+        diag_log "Upload finished";
         // Clear the screen after 2 seconds
         [{
             params ["_object"];

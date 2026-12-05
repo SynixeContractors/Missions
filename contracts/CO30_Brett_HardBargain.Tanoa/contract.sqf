@@ -88,6 +88,16 @@ mission_fnc_zeus = {
     } forEach allCurators;
 };
 
+// Give a unit the name the briefing uses: on every machine and for players joining later
+// (setName on a person only takes effect where it runs), and for ACE menus (medical, captives)
+mission_fnc_setName = {
+    params ["_unit", "_name"];
+    private _parts = _name splitString " ";
+    [_unit, [_name, _parts # 0, _parts select [1] joinString " "]] remoteExec ["setName", 0, _unit];
+    _unit setVariable ["ACE_Name", _name, true];
+    _unit setVariable ["ACE_NameRaw", _name, true];
+};
+
 // True if a straight line between two positions stays on land
 mission_fnc_landLink = {
     params ["_a", "_b"];
@@ -344,6 +354,7 @@ mission_fnc_spawnHostages = {
         _unit allowFleeing 0;
         _unit disableAI "PATH";
         removeAllWeapons _unit;
+        [_unit, _name] call mission_fnc_setName;
         _unit setVariable ["mission_hostageName", _name, true];
         _unit setVariable ["mission_hostageGroup", _index, true];
         [{
@@ -401,6 +412,7 @@ mission_fnc_spawnAll = {
     private _body = [_ppos, mission_classes get "bodyguards"] call mission_fnc_spawnGroup;
     mission_boss = _body createUnit [mission_classes get "boss", _ppos, [], 3, "NONE"];
     _body selectLeader mission_boss;
+    [mission_boss, "Solomone Mahe"] call mission_fnc_setName;
     [[mission_boss]] call mission_fnc_zeus;
     [_body, _ppos, 20, [], true] call lambs_wp_fnc_taskGarrison;
     _body enableDynamicSimulation true;

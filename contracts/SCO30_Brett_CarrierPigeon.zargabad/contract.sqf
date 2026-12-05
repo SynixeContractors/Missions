@@ -71,6 +71,16 @@ mission_fnc_zeus = {
     } forEach allCurators;
 };
 
+// Give a unit the name the briefing uses: on every machine and for players joining later
+// (setName on a person only takes effect where it runs), and for ACE menus (medical, captives)
+mission_fnc_setName = {
+    params ["_unit", "_name"];
+    private _parts = _name splitString " ";
+    [_unit, [_name, _parts # 0, _parts select [1] joinString " "]] remoteExec ["setName", 0, _unit];
+    _unit setVariable ["ACE_Name", _name, true];
+    _unit setVariable ["ACE_NameRaw", _name, true];
+};
+
 // Road position between _min and _max metres from _center, away from players
 mission_fnc_roadInRing = {
     params ["_center", "_min", "_max", ["_playerGap", 600]];
@@ -187,7 +197,7 @@ _label setMarkerText "Courier's house";
 // Yard lights and their generator (objects only, so they exist from the start)
 // ------------------------------------------------------------------
 private _bbox = boundingBoxReal mission_house;
-missionmission_houseRadius = ((_bbox # 1) # 0) max ((_bbox # 1) # 1);
+mission_houseRadius = ((_bbox # 1) # 0) max ((_bbox # 1) # 1);
 {
     private _pos = mission_housePos getPos [mission_houseRadius + 4, getDir mission_house + _x];
     private _light = createVehicle [mission_classes get "light", _pos, [], 0, "NONE"];
@@ -228,6 +238,7 @@ mission_fnc_spawnAll = {
     private _positions = [mission_house buildingPos -1, [], { _x # 2 }, "DESCEND"] call BIS_fnc_sortBy;
     private _courierGroup = [mission_housePos, [mission_classes get "courier"], civilian] call mission_fnc_spawnGroup;
     mission_courier = leader _courierGroup;
+    [mission_courier, "Omid Rahbar"] call mission_fnc_setName;
     mission_courier setPosATL (_positions # 0);
     mission_courier disableAI "PATH";
     mission_courier setUnitPos "MIDDLE";

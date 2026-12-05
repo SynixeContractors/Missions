@@ -442,8 +442,8 @@ mission_fnc_spawnQRF = {
 };
 
 ["mission_intel", {
-    params ["_site", "_player"];
-    [format ["%1 downloaded the laptop at site %2", name _player, _site]] call mission_fnc_log;
+    params ["_site"];
+    [format ["Laptop at site %1 downloaded", _site]] call mission_fnc_log;
 }] call CBA_fnc_addEventHandler;
 
 // ------------------------------------------------------------------
