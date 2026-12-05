@@ -7,6 +7,7 @@ Arma 3 co-op missions for the Synixe Contractors PMC community. Most missions ar
 - Folders are `<TYPE>30_<Author>_<Name>.<world>`: `CO30` contracts, `SCO30` sub-contracts (smaller jobs, for example for 4 to 6 players, still with the standard 30-slot base), `TRA30` training, `SPC30` specials. Contracts live in `contracts/`.
 - Every mission needs `mission.sqm`, `do_not_edit/` and `edit_me/`. Copy `do_not_edit/` from a recent mission (template version 3, with `skipLobby = 1`) and never change it.
 - `edit_me/description.ext` holds the title, summary, author, `synixe_type` and `synixe_start_time`.
+- Missions an AI agent writes are credited to Claude, not to the person who asked for them: name the folder `<TYPE>30_Claude_<Name>.<world>`, and set `author = "Claude, Synixe Contractors";` in `edit_me/description.ext`, plus `author="Claude";` in `ScenarioData` and the matching `sourceName` in `mission.sqm`.
 - `edit_me/briefing/` holds `situation.html`, `mission.html` and `objectives.html`. Write objectives as jot notes, not full sentences. In the briefing, write names out instead of acronyms or pronouns.
 - Save `mission.sqm` unbinarized ("Binarize the Scenario File" off), so it can be diffed and edited as text.
 - Eden saves `mission.sqm` with CRLF line endings. Edit it at the byte level, or keep CRLF when writing, so a small change doesn't rewrite every line.
