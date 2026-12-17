@@ -12,7 +12,7 @@ private _action = [
         },{},"Connecting to UGV..."] call ace_common_fnc_progressBar
     },
     {   !(missionNamespace getVariable ["rcws_1_connect", true]) &&
-        ("B_UavTerminal" == assignedItems player select { _x == "B_UavTerminal" } param [0,""])
+        ("B_UavTerminal" in assignedItems player)
     }
 ] call ace_interact_menu_fnc_createAction;
 [terminal_1, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
@@ -27,7 +27,7 @@ private _action = [
         },{},"Connecting to UGV..."] call ace_common_fnc_progressBar
     },
     {   !(missionNamespace getVariable ["rcws_2_connect", true]) &&
-        ("B_UavTerminal" == assignedItems player select { _x == "B_UavTerminal" } param [0,""])
+        ("B_UavTerminal" in assignedItems player)
     }
 ] call ace_interact_menu_fnc_createAction;
 [terminal_1, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
@@ -42,7 +42,7 @@ private _action = [
         },{},"Connecting to UGV..."] call ace_common_fnc_progressBar
     },
     {   !(missionNamespace getVariable ["rcws_3_connect", true]) &&
-        ("B_UavTerminal" == assignedItems player select { _x == "B_UavTerminal" } param [0,""])
+        ("B_UavTerminal" in assignedItems player)
     }
 ] call ace_interact_menu_fnc_createAction;
 [terminal_1, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
@@ -57,7 +57,7 @@ private _action = [
         },{},"Connecting to UGV..."] call ace_common_fnc_progressBar
     },
     {   !(missionNamespace getVariable ["ugv_1_connect", true]) &&
-        ("B_UavTerminal" == assignedItems player select { _x == "B_UavTerminal" } param [0,""])
+        ("B_UavTerminal" in assignedItems player)
     }
 ] call ace_interact_menu_fnc_createAction;
 [terminal_1, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
@@ -72,7 +72,7 @@ private _action = [
         },{},"Connecting to Reaper..."] call ace_common_fnc_progressBar
     },
     {   !(missionNamespace getVariable ["reaper_1_connect", true]) &&
-        ("B_UavTerminal" == assignedItems player select { _x == "B_UavTerminal" } param [0,""])
+        ("B_UavTerminal" in assignedItems player)
     }
 ] call ace_interact_menu_fnc_createAction;
 [terminal_1, 0, ["ACE_MainActions"], _action] call ace_interact_menu_fnc_addActionToObject;
